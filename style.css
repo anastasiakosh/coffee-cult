@@ -1,8 +1,10 @@
+/* ТВОЙ КОД ИЗ INDEX.HTML */
 :root {
-    --bg-color: #0c0c0c;
-    --text-color: #f4f4f4;
-    --accent-blue: #2a52be;
-    --border-color: #333333;
+    --bg-color: #070303; 
+    --text-color: #fcf5f5;
+    --blood-red: #A20021;
+    --deep-crimson: #6b0015;
+    --border-color: #2a1111; 
 }
 
 * { box-sizing: border-box; }
@@ -12,6 +14,7 @@ body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: 'Inter', sans-serif;
+    font-weight: 300;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
@@ -19,68 +22,380 @@ body {
 header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
+    padding: 2rem 4rem;
     border-bottom: 1px solid var(--border-color);
     text-transform: uppercase;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 1.5px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-color);
 }
+.nav-links { display: flex; gap: 3rem; }
+.nav-links a { color: var(--text-color); text-decoration: none; transition: color 0.3s; }
+.nav-links a:hover { color: var(--blood-red); }
 
-.nav-links { display: flex; gap: 2rem; }
-
+/* --- Hero --- */
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 80vh;
-    text-align: center;
+    min-height: 100vh;
+    border-bottom: 1px solid var(--border-color);
     position: relative;
+    cursor: crosshair;
 }
 
-h1 {
-    font-size: clamp(3rem, 7vw, 6rem);
+.massive-title {
+    font-family: 'Silkscreen', cursive;
+    font-size: clamp(6rem, 15vw, 14rem);
     margin: 0;
-    line-height: 1;
+    line-height: 0.8;
+    color: var(--text-color);
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.hero:hover .massive-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--blood-red);
+    letter-spacing: -0.05em;
+    text-shadow: 0 0 40px rgba(162, 0, 33, 0.4);
+}
+
+.cup-container {
+    width: 500px;
+    height: 500px;
+    margin: -2rem 0;
+    z-index: 20;
+    pointer-events: none;
+}
+canvas { outline: none; display: block; }
+
+.subtitle {
+    color: var(--blood-red);
+    font-size: 1rem;
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    letter-spacing: 4px;
+    margin-top: 2rem;
     font-weight: 700;
 }
 
-.subtitle {
-    color: var(--accent-blue);
-    font-size: 1.2rem;
-    margin-top: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+/* --- Section 2: 3 Squares --- */
+.philosophy { padding: 0; }
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
 }
-
-/* Контейнер для 3D чашки */
-.cup-container {
-    width: 300px;
-    height: 300px;
-    margin: 2rem 0;
-    z-index: 20;
+.square-card {
+    aspect-ratio: 1 / 1;
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 4rem;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: background 0.4s ease;
+    cursor: pointer;
+}
+.square-card:last-child { border-right: none; }
+.square-card:hover { background: rgba(162, 0, 33, 0.05); }
+
+.card-num { font-size: 0.85rem; color: var(--blood-red); font-weight: 700; }
+.square-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #a08a8a;
+    max-width: 90%;
 }
 
-/* Canvas генерируется скриптом, убираем outline */
-canvas {
-    display: block;
-    outline: none;
+.dynamic-text {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+.square-card:hover .dynamic-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--blood-red);
+}
+
+/* --- Section 3: Cult Products --- */
+.cult-products { padding: 8rem 4rem; }
+.product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+}
+.product-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    cursor: pointer;
+}
+.img-wrapper {
+    width: 100%;
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(80%) contrast(1.2);
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+.product-item:hover .img-wrapper {
+    filter: grayscale(0%) contrast(1.1);
+}
+
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+.title-hover {
+    font-size: 3.5rem;
+    margin: 0;
+    font-weight: 400;
+    position: relative;
+    display: inline-block;
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+.title-hover::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--blood-red);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-item:hover .title-hover {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--text-color);
+}
+.product-item:hover .title-hover::after { width: 100%; }
+
+.accent-blood { 
+    color: var(--blood-red); 
+    font-size: 0.9rem; 
+    text-transform: uppercase; 
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 footer {
     display: flex;
     justify-content: space-between;
-    padding: 2rem 3rem;
-    border-top: 1px solid var(--border-color);
+    padding: 3rem 4rem;
     font-size: 0.75rem;
+    color: #666;
     text-transform: uppercase;
+}
+
+/* =========================================
+   ДОБАВЛЕНО: СТИЛИ ДЛЯ ВНУТРЕННИХ СТРАНИЦ
+   ========================================= */
+
+.inner-page {
+    padding: 8rem 4rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Измененный шрифт на Montserrat Black (800) */
+.inner-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6rem);
+    color: var(--text-color);
+    margin: 0 0 1rem 0;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+}
+
+.inner-subtitle {
+    color: var(--blood-red);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+}
+
+.text-block p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #b0a0a0;
+    margin-bottom: 2rem;
+}
+
+.text-block h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.text-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--blood-red);
+    margin-bottom: 1rem;
+}
+
+.cult-list {
+    list-style: none;
+    padding: 0;
+}
+
+.cult-list li {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    padding-left: 2rem;
+    position: relative;
+    color: #b0a0a0;
+}
+
+.cult-list li::before {
+    content: '■';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: var(--blood-red);
+    font-size: 1rem;
+}
+
+.watch-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    border: 1px solid var(--blood-red);
+    color: var(--blood-red);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.watch-link:hover {
+    background: var(--blood-red);
+    color: var(--bg-color);
+}
+
+.map-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    border: 1px solid var(--border-color);
+    filter: grayscale(100%) invert(90%) contrast(1.2);
+    transition: filter 0.4s;
+}
+
+.map-container:hover {
+    filter: grayscale(0%) invert(0%) contrast(1);
+}
+
+/* =========================================
+   ДОБАВЛЕНО: ЛЕВАЯ КОЛОНКА (ВИЗУАЛЬНЫЕ ЯКОРЯ)
+   ========================================= */
+
+/* Адаптивность для сетки контента (чтобы на мобильных не было двух колонок) */
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.visual-anchor {
+    position: sticky;
+    top: 150px; /* Чтобы блок оставался на виду при скролле */
+    align-self: start;
+    padding-right: 2rem;
+}
+
+.vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--border-color); /* Скрытый, водяной знак */
+    position: absolute;
+    left: -4rem;
+    top: 0;
+    opacity: 0.5;
+    letter-spacing: 5px;
+}
+
+.anchor-image {
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) contrast(1.2);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.anchor-caption {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--blood-red);
+    line-height: 1.4;
+}
+
+.stat-block {
+    margin-bottom: 3rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--blood-red);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-desc {
+    font-size: 0.9rem;
     color: #888;
+    line-height: 1.6;
 }

@@ -3,34 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Pixel Brew</title>
+    <title>The Coffee Cult</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Montserrat:wght@800&family=Playfair+Display:ital,wght@0,400;1,700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <div>Digging Lounge / 001</div>
+    <a href="index.html" style="color: inherit; text-decoration: none;">Digging Lounge / 001</a>
     <div class="nav-links">
-        <span>Work</span>
-        <span>Mockups</span>
-        <span>Contact</span>
+        <a href="history.html">History</a>
+        <a href="cinema.html">Cinema</a>
+        <a href="rituals.html">Rituals</a>
+        <a href="terroir.html">Terroir</a>
+        <a href="cult.html">Cult Map</a>
     </div>
 </header>
 
-<div class="hero">
-    <h1>THE PIXEL BREW</h1>
-    
+<section class="hero" id="hero-section">
+    <h1 class="massive-title">THE CULT</h1>
     <div id="canvas-container" class="cup-container"></div>
-    
-    <div class="subtitle">A digital coffee experience</div>
-</div>
+    <div class="subtitle">Consume the aesthetic</div>
+</section>
+
+<section class="philosophy">
+    <div class="grid-3">
+        <div class="square-card">
+            <div class="card-num">01</div>
+            <h3 class="dynamic-text">Visceral Extraction</h3>
+            <p>We don't brew. We extract the raw, unfiltered essence of the bean. A bloody good shot.</p>
+        </div>
+        <div class="square-card">
+            <div class="card-num">02</div>
+            <h3 class="dynamic-text">Absolute Purity</h3>
+            <p>No additives. Just pure, violently precise temperature control and gravity.</p>
+        </div>
+        <div class="square-card">
+            <div class="card-num">03</div>
+            <h3 class="dynamic-text">The Ritual</h3>
+            <p>Every gram measured. Every drop calculated. Join the obsession.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cult-products">
+    <div class="product-layout">
+        <div class="product-item">
+            <div class="img-wrapper" style="background-image: url('./assets/dark_matter_img.jpg');"></div>
+            <div class="product-info">
+                <h2 class="title-hover">Dark Matter Pour</h2>
+                <span class="accent-blood">Equipment</span>
+            </div>
+        </div>
+        <div class="product-item">
+            <div class="img-wrapper" style="background-image: url('./assets/crimson_img.jpg');"></div>
+            <div class="product-info">
+                <h2 class="title-hover">Crimson Velvet Beans</h2>
+                <span class="accent-blood">Origins</span>
+            </div>
+        </div>
+    </div>
+</section>
 
 <footer>
     <div>&copy; 2026 Aspect Studio</div>
-    <div>Copenhagen, DK</div>
+    <div>Copenhagen, DK // Lviv, UA</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
