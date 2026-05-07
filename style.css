@@ -1,0 +1,86 @@
+:root {
+    --bg-color: #0c0c0c;
+    --text-color: #f4f4f4;
+    --accent-blue: #2a52be;
+    --border-color: #333333;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+}
+
+.nav-links { display: flex; gap: 2rem; }
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    margin: 0;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Контейнер для 3D чашки */
+.cup-container {
+    width: 300px;
+    height: 300px;
+    margin: 2rem 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Canvas генерируется скриптом, убираем outline */
+canvas {
+    display: block;
+    outline: none;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+}
